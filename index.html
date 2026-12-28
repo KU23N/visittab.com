@@ -113,6 +113,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .homebar{width:120px;height:5px;border-radius:999px;background:rgba(255,255,255,.75);margin:16px auto 0}
 .flashrow{display:flex;justify-content:space-between;padding:0 18px;margin-top:14px}
 .flashrow span{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff}
+
+.wallettitle{text-align:left;font-size:24px;font-weight:800;color:#fff;margin:6px 2px 12px}
+.wcard{border:1px solid rgba(230,200,122,.55);box-shadow:0 -8px 0 -3px #c9a24b,0 -16px 0 -7px #8a6d2f}
+.wcard .plan{font-size:18px}
+.bigcredits{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0 12px}
+.bigcredits .n{font-size:52px;font-weight:800;color:var(--gold2);line-height:1}
+.dots{font-size:13px;letter-spacing:3px;color:var(--gold2)}
+.qrbox{background:#fff;border-radius:14px;padding:16px 10px 10px;text-align:center}
+.qrbox .qr{width:118px;height:118px;margin:0 auto;border:0;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/15px 15px}
+.qrbox .code{color:#333;margin-top:8px;font-weight:700;letter-spacing:1px}
 @media(max-width:820px){
   .pm-row{grid-template-columns:1fr auto}
   .pm-credits{grid-column:1}
@@ -158,16 +168,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="phone">
         <div class="island"></div>
         <div class="statusbar"><span>9:41</span><span class="icons">&#9679;&#9679;&#9679;&#9679; 5G &#9646;</span></div>
-        <div class="lock">&#128274;</div>
-        <div class="time">9:41</div>
-        <div class="date">Monday, 28 December</div>
+        <div class="wallettitle">Wallet</div>
         <div class="wcard" id="wcard">
           <div class="biz" id="wbiz"></div>
           <div class="kind" id="wkind"></div>
           <div class="plan" id="wplan"></div>
-          <div class="row"><div>Credits left<b id="wcredits"></b></div><div style="text-align:right"><span id="wdatelabel"></span><b id="wdate"></b></div></div>
-          <div class="qr"></div>
-          <div class="code" id="wcode"></div>
+          <div class="kind">CREDITS LEFT</div>
+          <div class="bigcredits"><span class="n" id="wnum"></span><span class="dots" id="wdots"></span></div>
+          <div class="row"><div><span id="wdatelabel"></span><b id="wdate"></b></div><div style="text-align:right">Balance<b id="wcredits"></b></div></div>
+          <div class="qrbox" style="margin-top:12px"><div class="qr"></div><div class="code" id="wcode"></div></div>
         </div>
         <div class="flashrow"><span>&#128294;</span><span>&#128247;</span></div>
         <div class="homebar"></div>
@@ -338,6 +347,8 @@ function draw(){var c=cards[cur];
  document.getElementById("wkind").textContent=c.kind;
  document.getElementById("wplan").textContent=c.plan;
  document.getElementById("wcredits").textContent=c.left+" / "+c.total;
+ document.getElementById("wnum").textContent=c.left;
+ var d="";for(var i=0;i<c.total;i++){d+=i<c.left?"\u25CF":"\u25CB"}document.getElementById("wdots").textContent=d;
  document.getElementById("wdatelabel").textContent=c.label;
  document.getElementById("wdate").textContent=c.date;
  document.getElementById("wcode").textContent=c.code;
