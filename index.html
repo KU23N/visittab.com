@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VisitTab - Membership and credit cards for local businesses</title>
+<meta name="description" content="VisitTab gives barbershops, cafes, gyms and other local businesses a simple way to sell monthly memberships and credit packages. Each visit takes one credit off the card.">
+<style>
+:root{
+  --navy:#0b1e3a; --navy2:#10294e; --gold:#c9a24b; --gold2:#e6c87a;
+  --ink:#16233a; --muted:#5b6a82; --bg:#f7f8fa; --line:#e3e8f0; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:var(--white);position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{font-size:22px;font-weight:800;letter-spacing:.2px}
+.logo span{color:var(--gold2)}
+.nav nav{display:flex;gap:22px;font-size:15px}
+.nav nav a{text-decoration:none;color:#dbe4f2}
+.nav nav a:hover{color:var(--white)}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%);color:var(--white);padding:64px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.eyebrow{color:var(--gold2);font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:42px;line-height:1.15;margin-bottom:16px}
+.hero p{font-size:18px;color:#dbe4f2;max-width:540px}
+.btn{display:inline-block;margin-top:26px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;padding:13px 24px;border-radius:10px}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--white);border:1px solid #46608c;margin-left:10px}
+.note{margin-top:18px;font-size:14px;color:#a9bcd8}
+.cards{display:grid;gap:16px}
+.card{border-radius:18px;padding:20px 22px;color:var(--white);box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.card .biz{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85}
+.card .plan{font-size:20px;font-weight:700;margin:4px 0 14px}
+.card .row{display:flex;justify-content:space-between;align-items:flex-end}
+.card .credits{font-size:34px;font-weight:800;line-height:1}
+.card .credits small{font-size:13px;font-weight:600;opacity:.85;display:block;margin-top:4px}
+.card .meta{text-align:right;font-size:13px;opacity:.9}
+.qr{width:52px;height:52px;border-radius:8px;background:
+  repeating-conic-gradient(#fff 0 25%, #16233a 0 50%) 0 0/13px 13px;border:4px solid #fff}
+.c1{background:linear-gradient(135deg,#122c52,#1d4479)}
+.c2{background:linear-gradient(135deg,#4a2f18,#7a4d22)}
+.c3{background:linear-gradient(135deg,#173a2e,#22604a)}
+section{padding:64px 0}
+h2{font-size:30px;line-height:1.25;margin-bottom:12px}
+.lead{color:var(--muted);font-size:17px;max-width:680px;margin-bottom:34px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.box{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px}
+.box h3{font-size:18px;margin-bottom:8px}
+.box p{color:var(--muted);font-size:15px}
+.num{width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold2);font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.alt{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.tag{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.roadmap{background:#fdf6e3;border:1px solid #ecd9a0;border-radius:14px;padding:22px 24px}
+.roadmap h3{margin-bottom:6px}
+.roadmap p{color:#6b5a26;font-size:15px}
+.contact{background:var(--navy);color:var(--white)}
+.contact .lead{color:#c4d2e8}
+.contact a{color:var(--gold2);text-decoration:none;font-weight:700}
+.contact .box{background:var(--navy2);border-color:#27436e}
+.contact .box p{color:#c4d2e8}
+footer{background:#081630;color:#8fa3c0;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){
+  .hero-grid,.grid3,.grid2{grid-template-columns:1fr}
+  h1{font-size:33px}
+  .nav nav{display:none}
+  .btn.ghost{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo">Visit<span>Tab</span></div>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#plans">Plans</a>
+      <a href="#panel">Panel</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">For local businesses in Miami and South Florida</div>
+      <h1>Your regulars carry their card in Apple Wallet and Google Wallet</h1>
+      <p>VisitTab lets you sell monthly memberships and credit packages. The customer pays once, the credits sit on their card, and each visit takes one credit off. No paper punch cards, no app to download.</p>
+      <a class="btn" href="#contact">Talk to us</a>
+      <a class="btn ghost" href="#how">See how it works</a>
+      <p class="note">Wallet cards are in the final stage of setup and open soon. The business panel is ready now, so you can start selling packages today.</p>
+    </div>
+    <div class="cards">
+      <div class="card c1">
+        <div class="biz">Sharp Cuts Barbershop</div>
+        <div class="plan">10-cut package</div>
+        <div class="row">
+          <div class="credits">7<small>credits left</small></div>
+          <div class="meta">Valid until 03/31/2027<br>Card VT-1042</div>
+          <div class="qr"></div>
+        </div>
+      </div>
+      <div class="card c2">
+        <div class="biz">Calle Ocho Coffee</div>
+        <div class="plan">Buy 5, get 1 free</div>
+        <div class="row">
+          <div class="credits">4<small>coffee credits left</small></div>
+          <div class="meta">Valid until 02/28/2027<br>Card VT-2217</div>
+          <div class="qr"></div>
+        </div>
+      </div>
+      <div class="card c3">
+        <div class="biz">IronWorks Gym</div>
+        <div class="plan">Monthly membership</div>
+        <div class="row">
+          <div class="credits">12<small>credits left</small></div>
+          <div class="meta">Renews 01/15/2027<br>Card VT-0931</div>
+          <div class="qr"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Three steps at the counter. Your staff needs about a minute to learn it.</p>
+    <div class="grid3">
+      <div class="box">
+        <div class="num">1</div>
+        <h3>Customer buys a plan</h3>
+        <p>A monthly membership or a credit package, priced by you. Credits go straight onto their card.</p>
+      </div>
+      <div class="box">
+        <div class="num">2</div>
+        <h3>Card lands in the phone wallet</h3>
+        <p>The customer taps "Add to Apple Wallet" or "Add to Google Wallet". Nothing to install, nothing to carry.</p>
+      </div>
+      <div class="box">
+        <div class="num">3</div>
+        <h3>Scan the QR code at checkout</h3>
+        <p>One scan takes one credit off. The customer sees the new balance on the card right away.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plans" class="alt">
+  <div class="wrap">
+    <h2>Monthly memberships and credit packages</h2>
+    <p class="lead">You pick the name and the rules. Call it a membership, a package, a pass, whatever your customers already understand.</p>
+    <div class="grid2">
+      <div class="box">
+        <h3>Monthly membership</h3>
+        <p>Credits refresh every month and the renewal date sits on the card. Good for gyms, car washes and anywhere people come back on a schedule.</p>
+      </div>
+      <div class="box">
+        <h3>Credit package</h3>
+        <p>A set number of credits with an expiry date you choose. A barber can sell a 10-cut package. A cafe can run buy 5, get 1 free as a 6-credit card. When the credits run out, the customer buys again.</p>
+      </div>
+    </div>
+    <div class="tags" style="margin-top:26px">
+      <span class="tag">Barbershops</span>
+      <span class="tag">Coffee shops</span>
+      <span class="tag">Gyms</span>
+      <span class="tag">Car washes</span>
+      <span class="tag">Restaurants</span>
+      <span class="tag">Nail salons</span>
+      <span class="tag">Pet grooming</span>
+    </div>
+  </div>
+</section>
+
+<section id="panel">
+  <div class="wrap">
+    <h2>A panel that only shows your business</h2>
+    <p class="lead">Each business signs in to its own view. Your members, your plans, your history. Nobody else's customers ever show up in your panel.</p>
+    <div class="grid3">
+      <div class="box">
+        <h3>Fast redeem</h3>
+        <p>Find a member by name, phone or card code and take a credit off in seconds. Low and empty cards are flagged before they become a problem at the counter.</p>
+      </div>
+      <div class="box">
+        <h3>Reminders that bring people back</h3>
+        <p>Set a heads-up before a membership expires and a nudge when credits run low. You write the message in English, Spanish or Turkish.</p>
+      </div>
+      <div class="box">
+        <h3>Nearby, on the lock screen</h3>
+        <p>Add up to 10 locations. When a customer walks near your shop, their card can surface on the lock screen. A barber's regulars get reminded right when it counts.</p>
+      </div>
+    </div>
+    <div class="roadmap" style="margin-top:26px">
+      <h3>Where things stand</h3>
+      <p>The panel, plans, credits and reminders are ready. Apple Wallet and Google Wallet cards, automatic wallet notifications and location alerts are in the final setup stage and open soon. We would rather tell you that plainly than sell you a date we cannot keep.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Pricing is set per business</h2>
+    <p class="lead">A single barbershop and a five-location gym do not need the same setup, so we price it after a short call. Tell us what you sell and we will put a number on it.</p>
+    <div class="grid2">
+      <div class="box">
+        <h3>Call or text</h3>
+        <p><a href="tel:+15616018721">+1 (561) 601-8721</a></p>
+      </div>
+      <div class="box">
+        <h3>Email</h3>
+        <p><a href="mailto:info@blueprintle.com">info@blueprintle.com</a></p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:26px;margin-bottom:0">VisitTab is run by Blueprintle Service LLC, Fort Lauderdale, Florida. We work with businesses across Miami and South Florida, in English, Spanish and Turkish.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>VisitTab - visittab.com</div>
+    <div>Blueprintle Service LLC, Fort Lauderdale, FL</div>
+  </div>
+</footer>
+</body>
+</html>
