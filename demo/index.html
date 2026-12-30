@@ -11,7 +11,8 @@ textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid #2
 button{background:#e6c87a;color:#0b1e3a;border:0;border-radius:12px;padding:14px 22px;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px}
 #out{display:none}.chip{display:inline-block;background:#1d4479;border-radius:999px;padding:6px 12px;margin:4px 4px 0 0;cursor:pointer;font-size:14px}
 .strip{position:fixed;left:0;right:0;bottom:0;background:#07142a;color:#c4d2e8;text-align:center;padding:8px;font-size:13px}
-</style></head><body><div class="wrap">
+</style></head><body><div class="wrap" id="gate"><h1>Visit<span class="gold">Tab</span> Demo</h1><p class="sub">Demo kodunu girin.</p><div class="card"><input id="code" type="password" placeholder="Demo kodu" style="width:100%;box-sizing:border-box;border-radius:12px;border:1px solid #2a4a7a;background:#0b1e3a;color:#fff;padding:14px;font-size:16px"><button onclick="if(document.getElementById('code').value==='flan-demo'){document.getElementById('gate').style.display='none';document.getElementById('app').style.display='block'}else{alert('Kod yanlış')}">Gir</button></div></div>
+<div class="wrap" id="app" style="display:none">
 <h1>Visit<span class="gold">Tab</span> Demo</h1>
 <p class="sub">Flan Bakery demo işletmesi. Tab Assistant'ı deneyin: kampanyanızı kendi cümlelerinizle yazın.</p>
 <div class="card"><h3>Örnek paketler</h3>
