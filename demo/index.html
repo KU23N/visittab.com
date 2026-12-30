@@ -19,6 +19,9 @@ button{background:#e6c87a;color:#0b1e3a;border:0;border-radius:12px;padding:14px
 <div class="plan"><span>Tatlı Paketi 10'lu</span><b>₺450</b></div>
 <div class="plan"><span>Kahve + Tatlı Aylık</span><b>₺590</b></div>
 <div class="plan"><span>Flan Sevenler 5'li</span><b>₺250</b></div></div>
+
+<div class="card"><h3>Üyeler</h3><div id="members"></div></div>
+<div class="card"><h3>Yayındaki kampanyalar</h3><div id="camps"><p class="sub">Henüz kampanya yok. Tab Assistant'a yazın.</p></div></div>
 <div class="card"><h3>Tab Assistant</h3>
 <div><span class="chip" onclick="fill(this)">10 tatlı alana 2 bedava, 14 gün geçerli</span>
 <span class="chip" onclick="fill(this)">Hafta sonu kahve + tatlı paketi 200 TL</span>
@@ -29,6 +32,12 @@ button{background:#e6c87a;color:#0b1e3a;border:0;border-radius:12px;padding:14px
 <p class="sub">Bu bir demodur. Gerçek panelde onaylamadan hiçbir şey değişmez. Apple Wallet ve Google Wallet kartları yakında açılıyor.</p>
 </div><div class="strip">Powered by VisitTab · visittab.com</div>
 <script>
+
+var mem=[["Elif K.","Tatlı Paketi 10'lu",8],["Mert A.","Flan Sevenler 5'li",2],["Zeynep D.","Kahve + Tatlı Aylık",12],["Can Y.","Tatlı Paketi 10'lu",5]];
+function drawMem(){document.getElementById('members').innerHTML=mem.map(function(m,i){
+ return '<div class="plan"><span>'+m[0]+'<br><small class="sub">'+m[1]+(m[2]<=2?' · hak azaldı':'')+'</small></span><span><b>'+m[2]+' hak</b> <button style="padding:8px 14px;margin:0 0 0 10px" onclick="use('+i+')">1 hak düş</button></span></div>'}).join('')}
+function use(i){if(mem[i][2]>0)mem[i][2]--;drawMem()}
+drawMem();
 function fill(el){document.getElementById('q').value=el.textContent}
 function run(){
  var q=document.getElementById('q').value.trim()||'10 tatlı alana 2 bedava';
