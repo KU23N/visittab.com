@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisitTab Demo - Flan Bakery</title>
+<style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1e3a;color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 70px}
+h1{margin:0}.gold{color:#e6c87a}.sub{color:#c4d2e8}
+.card{background:#122c52;border:1px solid #2a4a7a;border-radius:16px;padding:18px;margin:16px 0}
+.plan{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #2a4a7a}
+.plan:last-child{border:0}
+textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid #2a4a7a;background:#0b1e3a;color:#fff;padding:14px;font-size:16px}
+button{background:#e6c87a;color:#0b1e3a;border:0;border-radius:12px;padding:14px 22px;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px}
+#out{display:none}.chip{display:inline-block;background:#1d4479;border-radius:999px;padding:6px 12px;margin:4px 4px 0 0;cursor:pointer;font-size:14px}
+.strip{position:fixed;left:0;right:0;bottom:0;background:#07142a;color:#c4d2e8;text-align:center;padding:8px;font-size:13px}
+</style></head><body><div class="wrap">
+<h1>Visit<span class="gold">Tab</span> Demo</h1>
+<p class="sub">Flan Bakery demo işletmesi. Tab Assistant'ı deneyin: kampanyanızı kendi cümlelerinizle yazın.</p>
+<div class="card"><h3>Örnek paketler</h3>
+<div class="plan"><span>Tatlı Paketi 10'lu</span><b>$45</b></div>
+<div class="plan"><span>Kahve + Tatlı Aylık</span><b>$59</b></div>
+<div class="plan"><span>Flan Sevenler 5'li</span><b>$25</b></div></div>
+<div class="card"><h3>Tab Assistant</h3>
+<div><span class="chip" onclick="fill(this)">10 tatlı alana 2 bedava, 14 gün geçerli</span>
+<span class="chip" onclick="fill(this)">Hafta sonu kahve + tatlı paketi 20 dolar</span>
+<span class="chip" onclick="fill(this)">5 al 1 bedava flan kampanyası</span></div>
+<textarea id="q" rows="3" placeholder="Örn: 10 tatlı alana 2 bedava, duyuru mesajını da hazırla"></textarea>
+<button onclick="run()">Kampanyayı hazırla</button>
+<div id="out" class="card" style="background:#0b1e3a"></div></div>
+<p class="sub">Bu bir demodur. Gerçek panelde onaylamadan hiçbir şey değişmez. Apple Wallet ve Google Wallet kartları yakında açılıyor.</p>
+</div><div class="strip">Powered by VisitTab · visittab.com</div>
+<script>
+function fill(el){document.getElementById('q').value=el.textContent}
+function run(){
+ var q=document.getElementById('q').value.trim()||'10 tatlı alana 2 bedava';
+ var m=q.match(/(\d+)\D+(\d+)\s*bedava/i),extra='';
+ if(m){extra='<p><b>Plan:</b> '+(+m[1]+ +m[2])+' haklık paket ('+m[1]+' ücretli + '+m[2]+' bedava)</p>'}
+ var o=document.getElementById('out');o.style.display='block';
+ o.innerHTML='<h3>Öneri hazır</h3><p><b>Kampanya:</b> '+q.replace(/</g,'&lt;')+'</p>'+extra+
+ '<p><b>Duyuru mesajı:</b> Flan Bakery\'de kampanya başladı: '+q.replace(/</g,'&lt;')+'. Paketiniz kartınıza yüklensin, her gelişte 1 hak düşsün.</p>'+
+ '<button onclick="this.textContent=\'Onaylandı, kampanya yayında\'">Onayla ve uygula</button>';
+}
+</script></body></html>
